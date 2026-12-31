@@ -157,13 +157,8 @@ export default defineConfig(({ command, isPreview }) => ({
     strictPort: true,
   },
   resolve: { tsconfigPaths: true },
-  ssr: {
-  noExternal: true,
-},
-build: {
-  ssr: true,
-},
-  // 👇 YEH NAYA SECTION ADD KIYA HAI - tslib fix ke liye 👇
+  // Keep SSR dependencies bundled into the server output so Vercel
+  // does not need to resolve packages omitted from the generated function.
   ssr: {
     noExternal: [
       /^@radix-ui\/.*/,
