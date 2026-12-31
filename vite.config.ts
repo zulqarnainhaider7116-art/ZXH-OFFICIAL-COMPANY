@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -156,7 +156,11 @@ export default defineConfig(({ command, isPreview }) => ({
     port: 8081,
     strictPort: true,
   },
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    // Force Vercel/Nitro to bundle tslib instead of leaving a bare runtime import.
+    alias: [{ find: /^tslib$/, replacement: resolve(process.cwd(), "node_modules/tslib/tslib.es6.mjs") }],
+  },
   // Keep SSR dependencies bundled into the server output so Vercel
   // does not need to resolve packages omitted from the generated function.
   ssr: {
